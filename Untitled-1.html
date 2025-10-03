@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Love ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      color: white;
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 20px;
+    }
+    .active { display: flex; }
+
+    .slideshow {
+      width: 320px;
+      height: 420px;
+      margin: 0 auto 10px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .slideshow img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .slideshow img.active { opacity: 1; }
+    .caption {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    h1 { font-size: 28px; margin: 10px 0; }
+    p { font-size: 18px; line-height: 1.4; }
+
+    button {
+      background: #ff4b5c;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      font-size: 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: scale(1.1); }
+
+    .choice-btns { display: flex; gap: 20px; }
+    #noBtn { position: relative; }
+
+    .heart, .balloon {
+      position: fixed;
+      bottom: -10px;
+      color: red;
+      font-size: 24px;
+      animation: rise 6s linear infinite;
+    }
+    .balloon { color: pink; }
+
+    @keyframes rise {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Page 1: Welcome -->
+  <div id="page1" class="page active">
+    <h1>Are you ready for a surprise? ❤️</h1>
+    <button onclick="nextPage(2)">Click to Begin</button>
+  </div>
+
+  <!-- Page 2: Slideshow -->
+  <div id="page2" class="page">
+    <div class="slideshow">
+      <img src="Snapchat-765749570.jpg" class="active" alt="Pic 1" data-caption="Tumhari smile meri duniya roshan kar deti hai ✨">
+      <img src="Snapchat-1103801049.jpg" alt="Pic 2" data-caption="Har pal tumhare saath ek khwab jaisa lagta hai 💖">
+      <img src="Snapchat-2089407215.jpg" alt="Pic 3" data-caption="Tum meri jaan ho, meri muskaan ho ❤️">
+    </div>
+    <div class="caption" id="caption">Tumhari smile meri duniya roshan kar deti hai ✨</div>
+    <button onclick="nextPage(3)">Next ➡️</button>
+  </div>
+
+  <!-- Page 3: Long Proposal -->
+  <div id="page3" class="page">
+    <h1>My Love Story with You 💍</h1>
+    <p>
+      Jab se tum meri zindagi me aayi ho,  
+      har din ek nayi roshni se bhara lagta hai...  
+      Tum meri duniya ka wo hissa ho jise main kabhi khona nahi chahta. <br><br>
+
+      Main tumse sirf ek wada maangta hoon –  
+      ki tum meri har khushi, har gham, aur har sapne me meri saathi banogi. <br><br>
+
+      I don’t just want you as my today…  
+      I want you as my tomorrow, and my forever. ❤️
+    </p>
+    <button onclick="nextPage(4)">Next Step 💖</button>
+  </div>
+
+  <!-- Page 4: Final Question -->
+  <div id="page4" class="page">
+    <h1>Will You Be Mine Forever? ❤️</h1>
+    <div class="choice-btns">
+      <button id="yesBtn" onclick="sayYes()">Yes Forever 💍</button>
+      <button id="noBtn" onmouseover="moveNo()">No 😜</button>
+    </div>
+  </div>
+
+  <!-- Page 5: Thank You -->
+  <div id="page5" class="page">
+    <h1>Thank You My Jaan! ❤️</h1>
+    <p>You’re my forever, my everything…  
+       Ab tumse juda rehna mumkin nahi 💖🎉</p>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" autoplay loop muted>
+    <source src="Itni Kyun Tum Khubsoorat Ho.. #shehzaankhan.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Page navigation
+    function nextPage(num) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page' + num).classList.add('active');
+    }
+
+    // Slideshow logic with captions
+    const slides = document.querySelectorAll('.slideshow img');
+    const caption = document.getElementById('caption');
+    let index = 0;
+    setInterval(() => {
+      slides[index].classList.remove('active');
+      index = (index + 1) % slides.length;
+      slides[index].classList.add('active');
+      caption.innerText = slides[index].dataset.caption;
+    }, 3000);
+
+    // Floating hearts/balloons
+    function createHeart() {
+      const el = document.createElement("div");
+      el.className = Math.random() > 0.5 ? "heart" : "balloon";
+      el.innerHTML = el.className === "heart" ? "❤️" : "🎈";
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (20 + Math.random() * 20) + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 6000);
+    }
+
+    // NO button runaway
+    function moveNo() {
+      const btn = document.getElementById('noBtn');
+      btn.style.position = "absolute";
+      btn.style.left = Math.random() * 80 + "vw";
+      btn.style.top = Math.random() * 80 + "vh";
+    }
+
+    // YES button
+    function sayYes() {
+      nextPage(5);
+      setInterval(createHeart, 500);
+    }
+
+    // Music autoplay fix
+    window.addEventListener("load", () => {
+      const music = document.getElementById("bgMusic");
+      music.play().catch(() => {});
+      document.body.addEventListener("click", () => {
+        if (music.muted) music.muted = false;
+        if (music.paused) music.play();
+      }, { once: true });
+    });
+  </script>
+</body>
+</html>
